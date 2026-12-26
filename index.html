@@ -9,7 +9,7 @@
 #move{position:absolute;left:12px;bottom:220px;display:grid;grid-template-columns:42px 42px 42px;gap:4px;opacity:.85}.move{height:38px;border:1px solid #8adfff;background:#071a30bb;color:white;border-radius:9px;font-size:18px;font-weight:bold}
 #hint{position:absolute;top:207px;left:50%;transform:translateX(-50%);background:#071426c9;border-radius:12px;padding:6px 10px;font-size:10px;white-space:nowrap;color:#c5edff}
 #toast{position:absolute;bottom:207px;left:50%;transform:translateX(-50%);background:#06213b;color:#fff;border:1px solid #58d7ff;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;white-space:nowrap}
-#look{position:absolute;inset:0;z-index:0}#hud,#brand,#stats,#actions,#move,#hint,#toast{z-index:2}
+#look{position:absolute;inset:0;z-index:0}#hud,#brand,#stats,#actions,#hint,#toast{z-index:2}
 @media(min-width:700px){#actions{width:440px;left:50%;right:auto;transform:translateX(-50%)}#stats{width:600px;left:50%;right:auto;transform:translateX(-50%)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head>
@@ -17,8 +17,7 @@
 <div id="hud"><div class="panel">₿ <span id="btc" class="gold">0.000000</span><br><span id="rate" class="cyan">+0.000000 BTC/min</span></div><div class="panel">💵 <span id="cash">1.000</span> $<br>⚡ <span id="power">0</span> TH/s</div></div>
 <div id="brand">₿ BITCOIN MINER TYCOON</div>
 <div id="stats"><div class="stat">MINER<b id="miners">1</b></div><div class="stat">LEVEL<b id="level">1</b></div><div class="stat">FARM<b id="farm">1</b></div></div>
-<div id="hint">Überall wischen zum Umschauen · Pfeile zum Laufen</div>
-<div id="move"><span></span><button class="move" data-m="forward">▲</button><span></span><button class="move" data-m="left">◀</button><button class="move" data-m="back">▼</button><button class="move" data-m="right">▶</button></div>
+<div id="hint">Überall wischen: links / rechts drehen · hoch / runter laufen</div>
 <div id="actions"><button class="act" id="buy"><strong>🖥️</strong>Miner kaufen<br><small>250 $</small></button><button class="act" id="upgrade"><strong>⚙️</strong>Übertakten<br><small>150 $</small></button><button class="act" id="expand"><strong>🏭</strong>Farm erweitern<br><small>1.000 $</small></button></div>
 <div id="toast"></div>
 <script type="module">
@@ -51,9 +50,11 @@ $('upgrade').onclick=()=>{const cost=Math.floor(150*Math.pow(1.5,s.level-1));if(
 $('expand').onclick=()=>{const cost=Math.floor(1000*Math.pow(2,s.farm-1));if(s.cash<cost)return toast('Nicht genug Spielgeld!');s.cash-=cost;s.farm++;const l=new THREE.PointLight(0x36aaff,18,18);l.position.set((s.farm%2?7:-7),4,-5);scene.add(l);for(let j=0;j<2;j++)addRig(s.miners+j);s.miners+=2;refresh();save();toast('Neue Farmhalle freigeschaltet! +2 Miner')};
 const elapsed=Math.min(3600*8,Math.max(0,(Date.now()-s.last)/1000));s.btc+=elapsed*rate()/60;s.cash+=elapsed*rate()*18000/60;refresh();save();
 setInterval(()=>{s.btc+=rate()/60;s.cash+=rate()*18000/60;refresh();save()},1000);
-// First-person touch look and movement
-let yaw=0,pitch=0,drag=null;document.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId}},{passive:true});document.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;yaw-=dx*.004;pitch=Math.max(-.7,Math.min(.7,pitch-dy*.003));drag.x=e.clientX;drag.y=e.clientY},{passive:true});const stopLook=()=>drag=null;document.addEventListener('pointerup',stopLook);document.addEventListener('pointercancel',stopLook);
-const keys={};document.querySelectorAll('[data-m]').forEach(b=>{const k=b.dataset.m;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-function animate(t){requestAnimationFrame(animate);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;const speed=.075;const forward=(keys.forward?1:0)-(keys.back?1:0),side=(keys.right?1:0)-(keys.left?1:0);camera.position.x+=Math.sin(yaw)*forward*speed+Math.cos(yaw)*side*speed;camera.position.z-=Math.cos(yaw)*forward*speed-Math.sin(yaw)*side*speed;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-9.5,9.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-9.5,9.5);rigs.forEach((r,i)=>{r.g.children.forEach((o,j)=>{if(o.geometry&&o.geometry.type==='TorusGeometry')o.rotation.z=t*.003+i+j})});coins.forEach((c,i)=>{c.rotation.y=t*.001+i;c.position.y=1.5+Math.sin(t*.001+i)*.5});renderer.render(scene,camera)}
+// Touch-Steuerung: Wischen bewegt und dreht die Ego-Kamera; keine Laufpfeile.
+let yaw=0,pitch=0,drag=null,walk=0;
+document.addEventListener("pointerdown",e=>{if(e.target.closest("#actions"))return;drag={x:e.clientX,y:e.clientY,id:e.pointerId};},{passive:true});
+document.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;yaw-=dx*.004;walk+=-dy*.012;drag.x=e.clientX;drag.y=e.clientY;},{passive:true});
+const stopLook=()=>drag=null;document.addEventListener("pointerup",stopLook);document.addEventListener("pointercancel",stopLook);
+function animate(t){requestAnimationFrame(animate);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;const step=THREE.MathUtils.clamp(walk,-.35,.35);walk*=.72;camera.position.x+=Math.sin(yaw)*step;camera.position.z-=Math.cos(yaw)*step;camera.position.x=THREE.MathUtils.clamp(camera.position.x,-9.5,9.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-9.5,9.5);rigs.forEach((r,i)=>{r.g.children.forEach((o,j)=>{if(o.geometry&&o.geometry.type==='TorusGeometry')o.rotation.z=t*.003+i+j})});coins.forEach((c,i)=>{c.rotation.y=t*.001+i;c.position.y=1.5+Math.sin(t*.001+i)*.5});renderer.render(scene,camera)}
 animate(0);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
