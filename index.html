@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Idle Dreamland Tycoon</title>
+<title>Idle Dreamland Tycoon – Version 3</title>
 <style>
 :root{--blue:#2347c8;--gold:#ffbd32;--ink:#17254b}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,Arial;background:#83d9ec;color:var(--ink);touch-action:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,Arial;background:#82dced;color:var(--ink);touch-action:none}
 #scene{position:absolute;inset:0}canvas{display:block}
-#top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.pill{background:#14254de8;color:white;border:2px solid #ffffff55;border-radius:14px;padding:8px 12px;font-weight:800;box-shadow:0 4px 0 #101b3c55;font-size:14px}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.pill{background:#14254ded;color:white;border:2px solid #ffffff66;border-radius:14px;padding:8px 11px;font-weight:850;box-shadow:0 4px 0 #101b3c55;font-size:13px}
 #cash{color:#8cff9c}#rate{color:#79eaff}
-#title{position:absolute;top:68px;left:50%;transform:translateX(-50%);background:#2445c7ee;color:white;border:3px solid #8daeff;border-radius:18px;padding:8px 18px;font-weight:900;white-space:nowrap;box-shadow:0 5px 0 #172c83}
-#tasks{position:absolute;top:115px;left:12px;right:12px;background:#2445c9ed;border:3px solid #90aaff;border-radius:17px;padding:9px;color:white;box-shadow:0 5px 0 #172c83}
-.taskrow{display:flex;gap:8px}.task{flex:1;background:#fff;color:#34405f;border-radius:11px;padding:8px;font-size:11px;font-weight:750;min-width:0}.bar{height:9px;background:#1a2c78;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#55a0ff;border-radius:8px;width:0%}
-#hint{position:absolute;left:50%;transform:translateX(-50%);top:224px;color:#17366b;background:#ffffffd9;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800;white-space:nowrap}
-#bottom{position:absolute;left:10px;right:10px;bottom:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.action{border:3px solid #b6c8ff;border-radius:16px;background:linear-gradient(#fff,#dce8ff);box-shadow:0 5px 0 #172c83;color:#1b347e;padding:9px 5px;font-weight:900;font-size:12px;min-height:62px}
-.action strong{display:block;font-size:22px;line-height:24px}.action:active{transform:translateY(3px);box-shadow:0 2px 0 #172c83}
-#toast{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);background:#14254def;color:white;padding:9px 14px;border-radius:14px;font-weight:800;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
-#help{position:absolute;right:12px;top:230px;background:#14254dcc;color:#fff;padding:6px 9px;border-radius:10px;font-size:10px}
-#reset{position:absolute;right:12px;bottom:94px;background:#fff;border:0;border-radius:10px;padding:6px 9px;color:#34405f;font-weight:800;font-size:10px}
+#title{position:absolute;top:67px;left:50%;transform:translateX(-50%);background:#2445c7f2;color:white;border:3px solid #8daeff;border-radius:18px;padding:8px 15px;font-weight:950;white-space:nowrap;box-shadow:0 5px 0 #172c83;font-size:14px}
+#tasks{position:absolute;top:116px;left:10px;right:10px;background:#2445c9ed;border:3px solid #90aaff;border-radius:16px;padding:8px;color:white;box-shadow:0 5px 0 #172c83}
+.taskrow{display:flex;gap:7px}.task{flex:1;background:#fff;color:#34405f;border-radius:10px;padding:7px;font-size:10px;font-weight:800;min-width:0}.bar{height:7px;background:#1a2c78;border-radius:8px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:#55a0ff;border-radius:8px;width:0%}
+#hint{position:absolute;left:50%;transform:translateX(-50%);top:207px;color:#17366b;background:#ffffffdf;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:850;white-space:nowrap}
+#bottom{position:absolute;left:8px;right:8px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.action{border:3px solid #b6c8ff;border-radius:15px;background:linear-gradient(#fff,#dce8ff);box-shadow:0 5px 0 #172c83;color:#1b347e;padding:7px 3px;font-weight:900;font-size:11px;min-height:66px}
+.action strong{display:block;font-size:21px;line-height:23px}.action:active{transform:translateY(3px);box-shadow:0 2px 0 #172c83}
+#toast{position:absolute;left:50%;bottom:91px;transform:translateX(-50%);background:#14254def;color:white;padding:8px 12px;border-radius:13px;font-weight:850;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:90vw}
+#reset{position:absolute;right:10px;bottom:91px;background:#fff;border:0;border-radius:10px;padding:6px 9px;color:#34405f;font-weight:850;font-size:10px}
+#camera{position:absolute;left:10px;top:250px;display:flex;gap:5px}
+.cam{border:1px solid #ffffff99;background:#14254dcc;color:#fff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800}
 @media(min-width:700px){#bottom{left:50%;right:auto;transform:translateX(-50%);width:min(650px,95vw)}#tasks{left:50%;right:auto;transform:translateX(-50%);width:min(650px,95vw)}#top{left:calc(50% - 320px);right:calc(50% - 320px)}}
 </style>
 </head>
@@ -28,47 +29,64 @@
 <div id="scene"></div>
 <div id="top"><div class="pill">💵 <span id="cash">250</span><br><span id="rate">+12 / min</span></div><div class="pill">💎 <span id="gems">5</span></div></div>
 <div id="title">🎡 IDLE DREAMLAND TYCOON</div>
-<div id="tasks"><div class="taskrow"><div class="task">Baue Attraktionen <b id="built">1 / 5</b><div class="bar"><i id="buildbar"></i></div></div><div class="task">Park-Einnahmen <b id="income">12 / min</b><div class="bar"><i id="incomebar"></i></div></div><div class="task">Park-Level <b id="level">1</b><div class="bar"><i id="levelbar"></i></div></div></div></div>
-<div id="hint">👆 Ziehen = Kamera drehen · Zwei Finger = zoomen</div><div id="help">Prototyp · Spielstand wird gespeichert</div>
+<div id="tasks"><div class="taskrow"><div class="task">Attraktionen <b id="built">1 / 5</b><div class="bar"><i id="buildbar"></i></div></div><div class="task">Einnahmen <b id="income">12 / min</b><div class="bar"><i id="incomebar"></i></div></div><div class="task">Park-Level <b id="level">1</b><div class="bar"><i id="levelbar"></i></div></div></div></div>
+<div id="hint">👆 Ziehen = Park drehen · Zwei Finger = zoomen</div>
+<div id="camera"><button class="cam" id="view">Kamera wechseln</button><button class="cam" id="home">Ansicht zurücksetzen</button></div>
 <div id="bottom"><button class="action" id="build"><strong>🎠</strong>Attraktion<br><span>100 💵</span></button><button class="action" id="upgrade"><strong>⬆️</strong>Verbessern<br><span>75 💵</span></button><button class="action" id="expand"><strong>🗺️</strong>Erweitern<br><span>300 💵</span></button><button class="action" id="collect"><strong>🎁</strong>Bonus<br><span>+100 💵</span></button></div>
 <div id="toast"></div><button id="reset">Spiel zurücksetzen</button>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 const $=id=>document.getElementById(id);
-let state=JSON.parse(localStorage.getItem('idt-save')||'null')||{cash:250,gems:5,built:1,level:1,expanded:0,last:Date.now(),bonusAt:0};
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x82dced);scene.fog=new THREE.Fog(0x82dced,24,55);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(13,15,18);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('scene').appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=9;controls.maxDistance=30;controls.maxPolarAngle=Math.PI/2.08;controls.target.set(0,0,0);
-scene.add(new THREE.HemisphereLight(0xdffaff,0x557044,2.1));const sun=new THREE.DirectionalLight(0xfff4d5,2.5);sun.position.set(-8,18,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const defaults={cash:250,gems:5,built:1,level:1,expanded:0,last:Date.now(),bonusAt:0};
+let state;try{state={...defaults,...JSON.parse(localStorage.getItem('idt-save')||'{}')}}catch{state={...defaults}}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x82dced);scene.fog=new THREE.Fog(0x82dced,32,72);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,120);camera.position.set(17,19,23);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('scene').appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=10;controls.maxDistance=42;controls.maxPolarAngle=Math.PI/2.12;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xe8fbff,0x557044,2.0));const sun=new THREE.DirectionalLight(0xfff0ce,2.3);sun.position.set(-12,22,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
 const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const grass=mat(0x61c84b),path=mat(0xf4d98d),water=mat(0x39c5dc),wood=mat(0x9a6034),red=mat(0xf05a4d),blue=mat(0x4c83ef),yellow=mat(0xffc53d),white=mat(0xfff4d7);
-function box(w,h,d,m,x,y,z,group=scene){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
-function cyl(rt,rb,h,m,x,y,z,seg=12,group=scene){let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);o.castShadow=true;group.add(o);return o}
-function sphere(r,m,x,y,z,group=scene){let o=new THREE.Mesh(new THREE.SphereGeometry(r,12,10),m);o.position.set(x,y,z);o.castShadow=true;group.add(o);return o}
-box(34,.8,30,grass,0,-.55,0);let river=box(34,.12,3,water,0,-.08,-12);river.rotation.y=-.12;box(30,.15,2.1,path,0,.02,3);box(2.2,.17,24,path,0,.03,0);
+const M={grass:mat(0x66c94c),darkGrass:mat(0x43a83f),path:mat(0xf4d98d),water:mat(0x38c6df),wood:mat(0x956039),red:mat(0xf05a4d),blue:mat(0x4c83ef),yellow:mat(0xffc53d),white:mat(0xfff4d7),pink:mat(0xff83c5),purple:mat(0x9b70e8)};
+function mesh(geo,m,x,y,z,parent=scene){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function box(w,h,d,m,x,y,z,parent=scene){return mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z,parent)}
+function cyl(rt,rb,h,m,x,y,z,seg=16,parent=scene){return mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m,x,y,z,parent)}
+function ball(r,m,x,y,z,parent=scene){return mesh(new THREE.SphereGeometry(r,12,10),m,x,y,z,parent)}
+// Park base, paths, pond and entrance
+box(42,.8,36,M.grass,0,-.55,0);box(42,.12,3.2,M.water,0,-.05,-15).rotation.y=-.08;
+box(34,.16,2.2,M.path,0,.02,3);box(2.2,.17,26,M.path,0,.03,0);box(10,.16,2,M.path,0,.03,12);
 const park=new THREE.Group();scene.add(park);
-function tree(x,z,s=1){let g=new THREE.Group();cyl(.13*s,.18*s,.7*s,wood,x,.35*s,z,7,g);sphere(.48*s,mat(0x36b94d),x,.9*s,z,g);sphere(.35*s,mat(0x55d65c),x+.22*s,1.12*s,z+.08*s,g);park.add(g)}
-for(let i=0;i<32;i++){let x=(Math.random()-.5)*30,z=(Math.random()-.5)*25;if(Math.abs(x)<3&&Math.abs(z)<5)continue;tree(x,z,.65+Math.random()*.55)}
-cyl(1.05,1.15,.25,wood,-5,.05,-2,16,park);cyl(.65,.7,.35,mat(0x5c9f9e),-5,.35,-2,16,park);cyl(.12,.2,.9,mat(0x9bbaaa),-5,.85,-2,12,park);sphere(.23,water,-5,1.35,-2,park);
-function makeRide(index){const g=new THREE.Group();const spots=[[-4,-6],[4,-5],[-5,5],[5,5],[0,-9],[8,0],[-9,0],[0,9],[9,8],[-9,8]];let [x,z]=spots[(index-1)%spots.length];if(index===1){cyl(1.05,1.15,.28,blue,x,.2,z,16,g);cyl(.16,.2,2,yellow,x,1.2,z,12,g);let ring=new THREE.Mesh(new THREE.TorusGeometry(.85,.09,8,24),red);ring.position.set(x,2.05,z);ring.rotation.x=Math.PI/2;g.add(ring);for(let i=0;i<8;i++){let a=i*Math.PI/4;box(.38,.35,.38,i%2?blue:yellow,x+Math.cos(a)*.85,1.25,z+Math.sin(a)*.85,g)}}else if(index%3===0){cyl(1.1,1.1,.3,red,x,.2,z,16,g);cyl(.12,.18,2.3,yellow,x,1.35,z,10,g);for(let i=0;i<6;i++){let a=i*Math.PI/3;box(.42,.32,.5,blue,x+Math.cos(a)*.9,1.1,z+Math.sin(a)*.9,g)}}else{box(1.9,.25,1.9,wood,x,.3,z,g);for(let i=0;i<4;i++)cyl(.12,.12,1.5,red,x+(i%2?.7:-.7),.95,z+(i<2?.7:-.7),8,g);box(2,.3,2,yellow,x,1.8,z,g);box(1.2,.4,1.2,blue,x,2.15,z,g)}park.add(g);return g}
-let rides=[];for(let i=0;i<state.built;i++)rides.push(makeRide(i+1));
-const guests=[],guestMats=[mat(0xff6b6b),mat(0xffd166),mat(0x6c9cff),mat(0xc77dff),mat(0xffffff)];
-for(let i=0;i<14;i++){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.42,8),guestMats[i%5]);body.position.y=.38;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),mat(0xffd3a8));head.position.y=.7;g.add(head);g.position.set((Math.random()-.5)*2,.05,4+(Math.random()-.5)*5);scene.add(g);guests.push({g,a:Math.random()*Math.PI*2,r:3+Math.random()*2,s:.45+Math.random()*.55})}
-box(8,.55,7,grass,17,-.2,-4);box(5,.18,1.3,path,12,.04,-1.2);box(1.3,.22,5,path,12.7,.05,-3.8);for(let i=0;i<5;i++)tree(15+Math.random()*4,-6+Math.random()*4,.8);
-const wheel=new THREE.Group();wheel.position.set(4,2.1,-5);scene.add(wheel);wheel.add(new THREE.Mesh(new THREE.TorusGeometry(1.15,.09,10,32),red));const hub=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.35,12),yellow);hub.rotation.x=Math.PI/2;wheel.add(hub);for(let i=0;i<8;i++){let a=i*Math.PI/4,spoke=box(.08,2.25,.08,white,0,Math.sin(a)*1.12,0,wheel);spoke.rotation.z=-a;box(.34,.28,.32,i%2?blue:yellow,Math.cos(a)*1.15,Math.sin(a)*1.15,0,wheel)}
-function gate(){box(8,.4,.5,red,0,.4,12,park);for(let x of [-3.5,3.5]){box(.5,2,.5,white,x,1.2,12,park);cyl(.6,.6,.35,yellow,x,2.35,12,12,park)}box(5,.65,.45,yellow,0,1.9,12,park)}gate();
-function refresh(){$('cash').textContent=Math.floor(state.cash).toLocaleString('de-DE');$('gems').textContent=state.gems;$('rate').textContent='+'+(state.built*12*state.level)+'/min';$('built').textContent=state.built+' / 5';$('buildbar').style.width=Math.min(100,state.built/5*100)+'%';$('income').textContent=state.built*12*state.level+' / min';$('incomebar').style.width=Math.min(100,state.built*state.level/15*100)+'%';$('level').textContent=state.level;$('levelbar').style.width=Math.min(100,state.level*20)+'%';$('build').innerHTML='<strong>🎠</strong>Attraktion<br><span>'+(100+state.built*65)+' 💵</span>';$('upgrade').innerHTML='<strong>⬆️</strong>Verbessern<br><span>'+(75*state.level)+' 💵</span>';$('expand').innerHTML='<strong>🗺️</strong>Erweitern<br><span>'+(300*(state.expanded+1))+' 💵</span>'}
+function tree(x,z,s=1){const g=new THREE.Group();cyl(.13*s,.18*s,.75*s,M.wood,x,.37*s,z,8,g);ball(.48*s,M.darkGrass,x,.9*s,z,g);ball(.34*s,mat(0x59d65d),x+.2*s,1.12*s,z+.07*s,g);park.add(g)}
+for(let i=0;i<42;i++){let x=(Math.random()-.5)*38,z=(Math.random()-.5)*31;if(Math.abs(x)<4&&Math.abs(z)<7)continue;tree(x,z,.65+Math.random()*.55)}
+// Entrance gate
+box(9,.35,.55,M.red,0,.42,15,park);for(const x of [-4,4]){box(.55,2.3,.55,M.white,x,1.2,15,park);cyl(.48,.48,.28,M.yellow,x,2.5,15,12,park)}box(5,.55,.5,M.yellow,0,2.05,15,park);box(3.2,.45,.12,M.blue,0,2.1,14.7,park);
+// Fountain
+cyl(1.3,1.45,.28,M.blue,-7,.16,-1,20,park);cyl(.9,1,.28,M.water,-7,.42,-1,20,park);cyl(.12,.2,1.25,M.white,-7,1,-1,12,park);ball(.22,M.water,-7,1.7,-1,park);
+// Ride factories
+const rides=[];
+function makeFerris(x,z){const g=new THREE.Group();cyl(1.5,1.65,.3,M.blue,0,.18,0,20,g);const frame=new THREE.Group();frame.position.set(0,2.45,0);g.add(frame);const ring=mesh(new THREE.TorusGeometry(1.55,.12,10,40),M.red,0,0,0,frame);for(let i=0;i<10;i++){let a=i*Math.PI/5;let spoke=box(.08,3.05,.08,M.white,Math.sin(a)*.0,0,0,frame);spoke.position.set(Math.cos(a)*.76,Math.sin(a)*.76,0);spoke.rotation.z=-a;const pod=new THREE.Group();box(.42,.32,.4,i%2?M.yellow:M.pink,0,0,0,pod);pod.position.set(Math.cos(a)*1.58,Math.sin(a)*1.58,0);frame.add(pod);pod.userData.angle=a;frame.userData.pods??=[];frame.userData.pods.push(pod)}cyl(.2,.2,.6,M.yellow,0,2.45,0,14,g);g.position.set(x,0,z);g.userData.spin=frame;return g}
+function makeCarousel(x,z){const g=new THREE.Group();cyl(1.45,1.55,.3,M.pink,0,.18,0,24,g);cyl(1.18,1.25,.25,M.yellow,0,.42,0,24,g);cyl(.13,.2,2.1,M.blue,0,1.35,0,14,g);const roof=mesh(new THREE.ConeGeometry(1.65,.8,24),M.red,0,2.55,0,g);for(let i=0;i<8;i++){let a=i*Math.PI/4;const horse=new THREE.Group();ball(.2,M.white,Math.cos(a)*.85,1.25,Math.sin(a)*.85,horse);box(.28,.35,.12,M.blue,Math.cos(a)*.85,1.0,Math.sin(a)*.85,horse);g.add(horse)}g.position.set(x,0,z);g.userData.spin=g;return g}
+function makeCoaster(x,z){const g=new THREE.Group();box(4.4,.28,3.2,M.wood,0,.22,0,g);for(let i=0;i<4;i++){let xx=i%2?1.65:-1.65,zz=i<2?-.95:.95;cyl(.09,.12,1.6,M.blue,xx,.95,zz,8,g)}const rail=new THREE.Group();rail.position.y=1.75;g.add(rail);const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.7,0,-.9),new THREE.Vector3(-1.4,.8,0),new THREE.Vector3(0,1.25,.7),new THREE.Vector3(1.4,.2,0),new THREE.Vector3(1.7,0,-.9)]);const tube=mesh(new THREE.TubeGeometry(curve,48,.09,8,false),M.red,0,0,0,rail);const cart=box(.65,.35,.55,M.yellow,-1.7,0,-.9,rail);g.userData.cart=cart;g.userData.curve=curve;g.position.set(x,0,z);return g}
+function makeRide(n){let g;if(n===1)g=makeFerris(-5,-5);else if(n===2)g=makeCarousel(5,-5);else if(n===3)g=makeCoaster(-5,5);else if(n%3===1)g=makeFerris(5,5);else if(n%3===2)g=makeCarousel(0,-10);else g=makeCoaster(9,4);park.add(g);rides.push(g);return g}
+for(let i=1;i<=state.built;i++)makeRide(i);
+// Ticket booth and shops
+function shop(x,z,color){const g=new THREE.Group();box(1.8,1.25,1.5,color,0,.7,0,g);box(2,.18,1.7,M.yellow,0,1.42,0,g);box(.65,.55,.08,M.white,0,.65,.78,g);g.position.set(x,0,z);park.add(g)}
+shop(-10,1,M.pink);shop(10,-2,M.purple);
+// Guests strolling along paths
+const guests=[],guestColors=[mat(0xff6b6b),mat(0xffd166),mat(0x6c9cff),mat(0xc77dff),mat(0xffffff),mat(0x53c7a5)];
+for(let i=0;i<22;i++){const g=new THREE.Group();cyl(.13,.16,.42,guestColors[i%guestColors.length],0,.38,0,8,g);ball(.14,mat(0xffd3a8),0,.69,0,g);g.position.set((Math.random()-.5)*2,.05,4+Math.random()*7);scene.add(g);guests.push({g,a:Math.random()*Math.PI*2,r:2.5+Math.random()*5,s:.35+Math.random()*.65,offset:Math.random()*8})}
+function refresh(){const income=state.built*12*state.level;$('cash').textContent=Math.floor(state.cash).toLocaleString('de-DE');$('gems').textContent=state.gems;$('rate').textContent='+'+income+' / min';$('built').textContent=state.built+' / 5';$('buildbar').style.width=Math.min(100,state.built/5*100)+'%';$('income').textContent=income+' / min';$('incomebar').style.width=Math.min(100,income/300*100)+'%';$('level').textContent=state.level;$('levelbar').style.width=Math.min(100,state.level*20)+'%';$('build').innerHTML='<strong>🎠</strong>Attraktion<br><span>'+(100+state.built*65)+' 💵</span>';$('upgrade').innerHTML='<strong>⬆️</strong>Verbessern<br><span>'+(75*state.level)+' 💵</span>';$('expand').innerHTML='<strong>🗺️</strong>Erweitern<br><span>'+(300*(state.expanded+1))+' 💵</span>'}
 function save(){state.last=Date.now();localStorage.setItem('idt-save',JSON.stringify(state))}
 function toast(s){$('toast').textContent=s;$('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.opacity=0,1800)}
 function buy(cost){if(state.cash<cost){toast('Noch nicht genug Geld!');return false}state.cash-=cost;return true}
-$('build').onclick=()=>{let c=100+state.built*65;if(!buy(c))return;state.built++;rides.push(makeRide(state.built));state.level=Math.max(state.level,Math.floor((state.built-1)/3)+1);refresh();save();toast('Neue Attraktion gebaut!')};
-$('upgrade').onclick=()=>{let c=75*state.level;if(!buy(c))return;state.level++;refresh();save();toast('Alle Attraktionen verbessert!')};
-$('expand').onclick=()=>{let c=300*(state.expanded+1);if(!buy(c))return;state.expanded++;let x=(state.expanded%2?1:-1)*14,z=(Math.ceil(state.expanded/2)-1)*-5;box(5,.45,5,grass,x,-.15,z);tree(x,z,.9);toast('Neues Parkgebiet freigeschaltet!');refresh();save()};
+$('build').onclick=()=>{const cost=100+state.built*65;if(!buy(cost))return;state.built++;makeRide(state.built);state.level=Math.max(state.level,Math.floor((state.built-1)/3)+1);refresh();save();toast('Neue Attraktion gebaut!')};
+$('upgrade').onclick=()=>{const cost=75*state.level;if(!buy(cost))return;state.level++;refresh();save();toast('Park verbessert! Einnahmen steigen!')};
+$('expand').onclick=()=>{const cost=300*(state.expanded+1);if(!buy(cost))return;state.expanded++;const x=state.expanded%2?16:-16,z=Math.ceil(state.expanded/2)*-5;box(9,.5,8,M.grass,x,-.1,z);box(5,.14,1.5,M.path,x,.05,z+4);for(let i=0;i<3;i++)tree(x-3+i*3,z-2,.8);toast('Neues Parkgebiet freigeschaltet!');refresh();save()};
 $('collect').onclick=()=>{if(Date.now()-state.bonusAt<60000){toast('Bonus ist bald wieder verfügbar.');return}state.cash+=100;state.bonusAt=Date.now();refresh();save();toast('Bonus eingesammelt: +100!')};
 $('reset').onclick=()=>{if(confirm('Spielstand wirklich zurücksetzen?')){localStorage.removeItem('idt-save');location.reload()}};
+$('view').onclick=()=>{camera.position.set(-camera.position.x,camera.position.y,-camera.position.z);controls.update()};
+$('home').onclick=()=>{camera.position.set(17,19,23);controls.target.set(0,0,0);controls.update()};
 const elapsed=Math.max(0,Math.min(8*3600,(Date.now()-state.last)/1000));state.cash+=elapsed*state.built*state.level*12/60;refresh();save();setInterval(()=>{state.cash+=state.built*state.level*12/60;refresh();save()},1000);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();wheel.rotation.z=t*.55;guests.forEach((v,i)=>{v.a+=.0035*v.s;v.g.position.x=Math.cos(v.a)*v.r;v.g.position.z=3+Math.sin(v.a)*v.r;v.g.position.y=.05+Math.abs(Math.sin(t*5+i))*.05;v.g.rotation.y=-v.a});rides.forEach((r,i)=>{if(i%3===0)r.rotation.y=t*.35});controls.update();renderer.render(scene,camera)}animate();
-</script></body></html>
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();rides.forEach((r,i)=>{if(r.userData.spin)r.userData.spin.rotation.z=t*.55;if(r.userData.cart&&r.userData.curve){const p=r.userData.curve.getPoint((t*.12+i*.27)%1);r.userData.cart.position.copy(p)}});guests.forEach(v=>{v.a+=.0025*v.s;v.g.position.x=Math.cos(v.a)*v.r;v.g.position.z=4+Math.sin(v.a)*v.r;v.g.position.y=.05+Math.abs(Math.sin(t*5+v.offset))*.05;v.g.rotation.y=-v.a});controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body></html>
