@@ -1,16 +1,15 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bitcoin Miner Tycoon</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07101e;color:#eef6ff;font-family:system-ui,Arial;touch-action:none}#game{position:absolute;inset:0}canvas{display:block}
-#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}.panel{background:#071426eF;border:1px solid #45c8ff77;border-radius:12px;padding:8px 10px;box-shadow:0 4px 18px #0008;font-size:12px;font-weight:800}.gold{color:#ffd45b}.cyan{color:#55dcff}
-#brand{position:absolute;top:76px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#092441eF;border:1px solid #4acfff;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:950;letter-spacing:1px}
-#stats{position:absolute;top:116px;left:8px;right:8px;display:flex;gap:6px}.stat{flex:1;background:#071426df;border:1px solid #ffffff25;border-radius:10px;padding:6px;font-size:10px}.stat b{display:block;color:#62e1ff;font-size:13px}
-#actions{position:absolute;bottom:10px;left:8px;right:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.act{background:linear-gradient(#1b4770,#102b4b);color:white;border:1px solid #64d9ff;border-radius:13px;padding:9px 4px;font-weight:900;font-size:11px;min-height:61px;box-shadow:0 4px 0 #06182b}.act strong{display:block;font-size:19px}.act:active{transform:translateY(2px)}
-#move{position:absolute;left:12px;bottom:220px;display:grid;grid-template-columns:42px 42px 42px;gap:4px;opacity:.85}.move{height:38px;border:1px solid #8adfff;background:#071a30bb;color:white;border-radius:9px;font-size:18px;font-weight:bold}
-#hint{position:absolute;top:207px;left:50%;transform:translateX(-50%);background:#071426c9;border-radius:12px;padding:6px 10px;font-size:10px;white-space:nowrap;color:#c5edff}
-#toast{position:absolute;bottom:207px;left:50%;transform:translateX(-50%);background:#06213b;color:#fff;border:1px solid #58d7ff;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;white-space:nowrap}
-#look{position:absolute;inset:0;z-index:0}#hud,#brand,#stats,#actions,#hint,#toast{z-index:2}
-@media(min-width:700px){#actions{width:440px;left:50%;right:auto;transform:translateX(-50%)}#stats{width:600px;left:50%;right:auto;transform:translateX(-50%)}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#b9e8ff;color:#26334c;font-family:system-ui,Arial;touch-action:none}#game{position:absolute;inset:0}canvas{display:block}
+#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.panel{background:#fff;border:3px solid #26334c;border-radius:18px;padding:9px 12px;box-shadow:0 5px 0 #26334c55;font-size:12px;font-weight:950;color:#26334c}.gold{color:#f29c18}.cyan{color:#168bbd}
+#brand{position:absolute;top:82px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffcf55;border:3px solid #26334c;border-radius:16px;padding:8px 15px;font-size:13px;font-weight:1000;letter-spacing:.7px;color:#26334c;box-shadow:0 5px 0 #26334c55}
+#stats{position:absolute;top:132px;left:10px;right:10px;display:flex;gap:7px}.stat{flex:1;background:#fff;border:3px solid #26334c;border-radius:14px;padding:7px;font-size:10px;font-weight:900;box-shadow:0 4px 0 #26334c44;color:#526078}.stat b{display:block;color:#168bbd;font-size:14px}
+#actions{position:absolute;bottom:12px;left:10px;right:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.act{background:linear-gradient(#ffdc70,#ffad42);color:#26334c;border:3px solid #26334c;border-radius:17px;padding:9px 4px;font-weight:1000;font-size:11px;min-height:66px;box-shadow:0 5px 0 #26334c66}.act:nth-child(2){background:linear-gradient(#91e8ff,#46bce8)}.act:nth-child(3){background:linear-gradient(#a9ed9b,#62cf83)}.act strong{display:block;font-size:20px}.act:active{transform:translateY(3px);box-shadow:0 2px 0 #26334c66}
+#hint{position:absolute;top:207px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid #26334c;border-radius:14px;padding:7px 11px;font-size:10px;font-weight:900;white-space:nowrap;color:#26334c;box-shadow:0 3px 0 #26334c44}
+#toast{position:absolute;bottom:220px;left:50%;transform:translateX(-50%);background:#fff;color:#26334c;border:3px solid #26334c;border-radius:14px;padding:8px 12px;font-size:12px;font-weight:950;opacity:0;pointer-events:none;white-space:nowrap;box-shadow:0 4px 0 #26334c55}
+#hud,#brand,#stats,#actions,#hint,#toast{z-index:2}
+@media(min-width:700px){#actions{width:480px;left:50%;right:auto;transform:translateX(-50%)}#stats{width:600px;left:50%;right:auto;transform:translateX(-50%)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head>
 <body><div id="game"></div>
@@ -25,17 +24,17 @@ import * as THREE from 'three';
 const $=id=>document.getElementById(id);
 const defaults={btc:0,cash:1000,miners:1,level:1,farm:1,last:Date.now()};
 let s;try{s={...defaults,...JSON.parse(localStorage.getItem('bmt-save')||'{}')}}catch{s={...defaults}}
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x101d31);scene.fog=new THREE.Fog(0x101d31,18,48);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bdcff);scene.fog=new THREE.Fog(0x9bdcff,20,52);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.7,8);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9bdcff,0x26354b,1.7));const light=new THREE.PointLight(0x65cfff,45,24);light.position.set(0,4,0);scene.add(light);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8db6ce,2.4));const light=new THREE.PointLight(0xffe5a1,38,24);light.position.set(0,4,0);scene.add(light);
 const mat=(c,metal=0)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:.48});
-const floor=mat(0x26364b),wall=mat(0x17283d),dark=mat(0x080f19),metal=mat(0x65788c,.8),cyan=mat(0x14cfff,.45),gold=mat(0xffc64a,.45),green=mat(0x35d68a);
+const floor=mat(0x7dcae8),wall=mat(0xffe6a1),dark=mat(0x34445e),metal=mat(0x9eafc5,.35),cyan=mat(0x31c9ee,.2),gold=mat(0xffc64a,.2),green=mat(0x4bd47c);
 function box(w,h,d,m,x,y,z,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 box(22,.3,22,floor,0,-.18,0);box(22,6,.25,wall,0,2.8,-10.8);box(.25,6,22,wall,-10.8,2.8,0);box(.25,6,22,wall,10.8,2.8,0);box(22,.25,22,dark,0,5.8,0);
 for(let x=-9;x<=9;x+=3){box(.08,5.7,.08,metal,x,2.8,-10.62);box(.08,5.7,.08,metal,x,2.8,10.62)}
 // Neon ceiling strips and BTC wall sign
-for(let x=-7;x<=7;x+=7){const l=new THREE.PointLight(0x26bfff,24,12);l.position.set(x,5,-2);scene.add(l);box(3,.08,.28,cyan,x,5.55,-2)}
+for(let x=-7;x<=7;x+=7){const l=new THREE.PointLight(0xffd66b,20,12);l.position.set(x,5,-2);scene.add(l);box(3,.08,.28,cyan,x,5.55,-2)}
 box(4,1.2,.18,dark,0,3.8,-10.55);const sign=box(2.8,.12,.08,gold,0,4.2,-10.42);sign.rotation.z=0;
 const rigs=[];
 function addRig(i){const col=i%3,row=Math.floor(i/3);const x=-5+col*5,z=-5+row*3.2;const g=new THREE.Group();box(2.5,1.35,1.25,dark,0,.8,0,g);box(2.25,.12,1.1,metal,0,1.5,0,g);for(let f=0;f<3;f++){box(.5,.75,.08,metal,-.72+f*.72,.95,.64,g);const fan=new THREE.Mesh(new THREE.TorusGeometry(.22,.045,8,24),cyan);fan.position.set(-.72+f*.72,.95,.7);g.add(fan);const hub=new THREE.Mesh(new THREE.CircleGeometry(.06,12),gold);hub.position.set(-.72+f*.72,.95,.75);g.add(hub)}for(let k=0;k<4;k++){const led=box(.08,.08,.08,green,-.85+k*.55,.35,.66,g)}g.position.set(x,0,z);scene.add(g);rigs.push({g,phase:Math.random()*6})}
